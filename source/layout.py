@@ -20,7 +20,7 @@ p('bakery','bakery',11,2,name='Bakery counter',say='Still warm! One melon bun, c
 p('till-1','till-1',3,9,name='Checkout 1',say='Beep! Beep! Thank you, come again.')
 p('till-2','till-2',3,12,name='Checkout 2',say='Beep! This one is on the house.')
 p('freezer','freezer',8,9,name='Ice cream freezer',say='Brrr. Melon, lemon or blackberry?')
-p('flowers','flowers',12,11,name='Flower stand',say='A bunch of peonies for somebody nice.')
+p('flowers','flowers',11,11,name='Flower stand',say='A bunch of peonies for somebody nice.')
 p('bench','bench',13,5,name='Café bench',seat=.62)
 p('table-1','table',13,7,name='Café table'); p('table-2','table',15,7,name='Café table')
 for i,(x,y) in enumerate(((12,7),(14,7),(13,8),(15,8))):p(f'stool-{i+1}','stool',x,y,name='Melon stool',seat=.72)

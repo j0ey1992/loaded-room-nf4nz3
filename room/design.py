@@ -9,7 +9,7 @@ LAB = ('#e8503f', '#f2a63a', '#2f8f7a', '#f4d35e', '#3c6fb4', '#8a4fa3', '#f08a9
 
 
 def text(s, size, depth, m, mw, align='CENTER'):
-    c = bpy.data.curves.new('t', 'FONT'); c.body = s; c.size = size; c.extrude = depth / 2; c.align_x = align; c.align_y = 'CENTER'
+    c = bpy.data.curves.new('t', 'FONT'); c.body = s; c.size = size; c.extrude = depth / 2; c.align_x = align; c.align_y = 'CENTER'; c.space_character = 1.14
     c.bevel_depth = min(.012, depth / 5); c.bevel_resolution = 2; c.font = bpy.data.fonts.load(FONT, check_existing=True)
     o = bpy.data.objects.new('t', c); o.matrix_world = mw
     return add(o, m, smooth=False)
@@ -72,7 +72,7 @@ def make():
         else:
             bx(x - .494, x + .494, y - .494, y + .494, z - .05, z, e if edge else (a, b)[(x + y) % 2], .008, seg=1)
     for y in (.52, D - 1.52): bx(.5, W - 1.5, y - .02, y + .02, 0, .004, brass, 0)
-    for x in (.52, W - 1.52): bx(x - .02, x + .02, .5, D - 1.5, 0, .004, brass, 0)
+    bx(.5, .54, .5, D - 1.5, 0, .004, brass, 0); bx(W - 1.54, W - 1.5, .5, 3.5, 0, .004, brass, 0); bx(W - 1.54, W - 1.5, 8.5, D - 1.5, 0, .004, brass, 0)
     # a melon, five and a half steps across, laid into the floor round the fruit
     cx, cy = 9, -5; tau = 2 * pi
     mf = terrazzo('mf', '#e8503f', (('#f58a78', 9, .17), ('#c9352f', 7, .12)), .12)
@@ -95,16 +95,16 @@ def make():
     # ---- right wall
     f0, f1, zb, zt = .55, 9.25, .22, 2.42                 # the fridges
     o0, o1 = 10.55, 15.05                                  # the bakery
-    bx(-1.35, x1, -1.55, -1.35, -.42, top, deep, .01)
-    bx(-.95, f0, -1.35, -.5, -.42, top, green, 0); bx(f1, o0, -1.35, -.5, -.42, top, cream, 0); bx(o1, x1, -1.35, -.5, -.42, top, cream, 0)
-    bx(f0, f1, -1.35, -.5, zt + .02, top, cream, 0); bx(o0, o1, -1.35, -.5, 2.55, top, cream, 0); bx(f0, f1, -1.35, -.5, -.42, zb, dark, 0); bx(o0, o1, -1.35, -.5, -.42, .05, dark, 0)
+    bx(-.86, x1, -1.25, -1.05, -.42, top, deep, .01)
+    bx(-.86, f0, -1.05, -.5, -.42, top, cream, 0); bx(f1, o0, -1.05, -.5, -.42, top, cream, 0); bx(o1, x1, -1.05, -.5, -.42, top, cream, 0)
+    bx(f0, f1, -1.05, -.5, zt + .02, top, cream, 0); bx(o0, o1, -1.05, -.5, 2.55, top, cream, 0); bx(f0, f1, -1.05, -.5, -.42, zb, dark, 0); bx(o0, o1, -1.05, -.5, -.42, .05, dark, 0)
     # fridges: a bright box, shelves of bottles, cartons and cheese, glass doors
-    bx(f0, f1, -1.33, -1.30, zb, zt, mat('fback', '#e4f7fb', emit=.75), 0)
-    bx(f0, f1, -1.3, -.55, zt - .08, zt, white, 0); n = 6; w = (f1 - f0) / n
-    for i in range(n + 1): bx(f0 + i * w - .035, f0 + i * w + .035, -1.3, -.56, zb, zt, white, .008)
+    bx(f0, f1, -1.04, -1.01, zb, zt, mat('fback', '#e4f7fb', emit=.75), 0)
+    bx(f0, f1, -1.01, -.55, zt - .08, zt, white, 0); n = 6; w = (f1 - f0) / n
+    for i in range(n + 1): bx(f0 + i * w - .035, f0 + i * w + .035, -1.01, -.56, zb, zt, white, .008)
     zs = (.30, .82, 1.32, 1.82)
     for k, z in enumerate(zs):
-        bx(f0, f1, -1.28, -.66, z - .035, z, white, .006); bx(f0, f1, -.67, -.64, z - .05, z + .025, steel, .004)
+        bx(f0, f1, -1.01, -.66, z - .035, z, white, .006); bx(f0, f1, -.67, -.64, z - .05, z + .025, steel, .004)
         for i in range(n):
             xx = f0 + i * w + .10; end = f0 + (i + 1) * w - .10
             while xx < end - .06:
@@ -134,21 +134,24 @@ def make():
         bx(xa + .1, xb - .1, -.60, -.57, zt - .13, zt - .10, cool, 0)
     # a green canopy with a scalloped edge over the fridges
     bx(f0 - .15, f1 + .15, -.52, -.22, zt + .02, zt + .16, wood, .03); bx(f0 - .13, f1 + .13, -.225, -.205, zt + .05, zt + .13, brass, .008); bx(f0, f1, -.40, -.36, zt - .0, zt + .022, cool, 0)
+    board = mat('board', '#12382f', .35, coat=.4)
+    for bw, bh, bxx, bz in ((8.5, 1.36, 4.95, 3.36), (3.3, .84, 12.8, 3.48)):  # dark boards, so that the letters read
+        slab(bw, bh, .10, .25, 0, 0, 0, board, .03); Item.cur.objs[-1].matrix_world = Item.cur.m @ BACK(bxx, bz, -.49); ringline(outline(bw - .14, bh - .14, .2)[::3], .018, brass, 0, 0, 0); Item.cur.objs[-1].matrix_world = Item.cur.m @ BACK(bxx, bz, -.385)
     # the sign: a melon like a moon, and the name in lit letters
-    mx, mz = 1.75, 3.42; nn = count()
-    for r0, r1, h, m in ((0, .52, .10, mat('nflesh', '#ff5a4a', emit=1.25)), (.52, .575, .11, mat('ncream', '#fff0c0', emit=1.5)), (.575, .66, .12, mat('ngreen', '#4fc46a', emit=.95))): sector(0, 0, r0, r1, pi, 2 * pi, 0, h, m, 40, .01)
+    mx, mz = 1.75, 3.46; nn = count()
+    for r0, r1, h, m in ((0, .52, .10, mat('nflesh', '#ff5a4a', emit=.9)), (.52, .575, .11, mat('ncream', '#fff0c0', emit=1.0)), (.575, .66, .12, mat('ngreen', '#3fb45c', emit=.7))): sector(0, 0, r0, r1, pi, 2 * pi, 0, h, m, 40, .01)
     for q, k in ((.40, 5), (.2, 2)):
         for i in range(k): t = pi + pi * (i + .5) / k; egg(.022, .042, .03, q * math.cos(t), q * math.sin(t), .10, ink, Matrix.Rotation(t - pi / 2, 4, 'Z'))
-    group(nn, BACK(mx, mz + .12) @ Matrix.Rotation(-.42, 4, 'Z'))
-    for i, (sx, sz, r) in enumerate(((1.05, 3.78, .05), (2.42, 3.80, .035), (1.28, 2.93, .03))): o = ball(r, sx, .47, sz, mat('star', '#fff0c0', emit=2)); 
-    text('MOONMELON', .92, .12, mat('letters', '#fff1cf', emit=1.5), BACK(5.95, 3.52, -.40)); text('MOONMELON', .92, .05, flesh, BACK(5.99, 3.485, -.47))
-    text('M A R K E T', .30, .06, mat('letters2', '#ff6a55', emit=1.3), BACK(5.95, 2.92, -.44))
-    for s in (-1, 1): tube([(5.95 + s * 1.25, .455, 2.92), (5.95 + s * 3.05, .455, 2.92)], .02, mat('ngreen', '#4fc46a', emit=.95))
+    group(nn, BACK(mx, mz + .10, -.38) @ Matrix.Rotation(-.42, 4, 'Z'))
+    for i, (sx, sz, r) in enumerate(((1.15, 3.12, .045), (2.45, 3.72, .035), (2.36, 3.02, .03))): o = ball(r, sx, .36, sz, mat('star', '#fff0c0', emit=2)); 
+    text('MOONMELON', .84, .02, mat('letters', '#ffe9bd', emit=.95), BACK(5.8, 3.50, -.37))
+    text('MARKET', .31, .02, mat('letters2', '#ff6a55', emit=1.0), BACK(5.8, 2.94, -.37))
+    for s in (-1, 1): tube([(5.8 + s * 1.05, .37, 2.94), (5.8 + s * 2.8, .37, 2.94)], .02, mat('ngreen', '#4fc46a', emit=.95))
 
     # bakery: an arch of brick, a fire, racks of bread
-    bx(o0, o1, -1.35, -1.30, .05, 2.55, wood, 0); mid = (o0 + o1) / 2
+    bx(o0, o1, -1.05, -1.02, .05, 2.55, wood, 0); mid = (o0 + o1) / 2
     br = [mat('brick%d' % i, c, .75, bump=.4, scale=40) for i, c in enumerate(('#a8492f', '#b9573a', '#94402b', '#c4694a'))]
-    bx(mid - 1.02, mid + 1.02, -1.3, -.56, .05, 2.55, mat('mortar', '#d9b48c', .9), 0)
+    bx(mid - 1.02, mid + 1.02, -1.02, -.56, .05, 2.55, mat('mortar', '#d9b48c', .9), 0)
     z = .06; row = 0
     while z < 2.5:
         x = mid - 1.02 - (.14 if row % 2 else 0)
@@ -173,47 +176,47 @@ def make():
     for s in (-1, 1):  # racks
         xa, xb = (o0 + .06, mid - 1.08) if s < 0 else (mid + 1.08, o1 - .06)
         for z in (.36, .86, 1.36, 1.86):
-            bx(xa, xb, -1.28, -.58, z - .04, z, wood, .01); bx(xa, xb, -.60, -.56, z - .06, z + .05, brass, .008); bx(xa, xb, -1.28, -1.25, z + .38, z + .41, warm, 0); x = xa + .13
+            bx(xa, xb, -1.02, -.58, z - .04, z, wood, .01); bx(xa, xb, -.60, -.56, z - .06, z + .05, brass, .008); bx(xa, xb, -1.02, -.99, z + .38, z + .41, warm, 0); x = xa + .13
             while x < xb - .08:
                 c = R.choice(('#c98138', '#b86c2e', '#dc9c4e', '#a35a28')); crust = mat('cr' + c, c, .5, vary=.25, scale=40, coat=.2)
                 if R.random() < .5: egg(.12, .20, .10, x, .80, z + .09, crust); [egg(.07, .012, .012, x, .74 + j * .07, z + .175, mat('flour', '#f6dfae', .8), Matrix.Rotation(.4, 4, 'Z')) for j in range(3)]
                 else: [egg(.055, .25, .05, x - .05 + j * .09, .82, z + .06 + .03 * j, crust) for j in range(2)]
                 x += .26
-        for xq in (xa, xb): bx(xq - .03, xq + .03, -1.28, -.54, .05, 2.5, wood, .012)
+        for xq in (xa, xb): bx(xq - .03, xq + .03, -1.02, -.54, .05, 2.5, wood, .012)
     # striped awning over the bakery
     N = 15; aw = (o1 - o0 + .3) / N
     for i in range(N):
         m = mat('awA', '#ea5546', .75, bump=.2) if i % 2 else mat('awB', '#fbf0d8', .75, bump=.2); xa = o0 - .15 + i * aw; xb = xa + aw; pr = [(.47, 2.92), (.22, 2.82), (.02, 2.68), (-.06, 2.55)]
         V = [(x, y, z) for y, z in pr for x in (xa, xb)]; add(mesh(V, [(k * 2, k * 2 + 2, k * 2 + 3, k * 2 + 1)[::-1] for k in range(3)]), m).modifiers.new('s', 'SOLIDIFY').thickness = .02
         sc = [(-aw / 2, 0), (-aw / 2, -.08)] + [(-aw / 2 * math.cos(q), -.08 - .09 * math.sin(q)) for q in np.linspace(0, pi, 10)[1:-1]] + [(aw / 2, -.08), (aw / 2, 0)]; extrude(sc[::1], .02, xa + aw / 2, -.055, 2.56, m, edge=.003, rx=pi / 2, seg=1)
-    text('BAKERY', .56, .09, mat('letters', '#fff1cf', emit=1.5), BACK(mid, 3.42, -.42)); text('BAKERY', .56, .04, mat('sgn', '#7c4827', .4), BACK(mid + .03, 3.395, -.47))
-    for s in (-1, 1): tube([(mid + s * .75, .47, 3.05), (mid + s * 1.5, .47, 3.05)], .018, brass)
+    text('BAKERY', .56, .02, M['letters'], BACK(mid, 3.48, -.37))
 
     # ---- left wall: the street at night behind tall windows, then the sliding door
-    bx(-1.55, -1.35, -1.55, y1, -.42, top, deep, .01)
+    bx(-1.05, -.86, -1.25, y1, -.42, top, deep, .01)
     wins = [(.55, 2.95), (3.15, 5.55), (5.75, 8.15)]; door = (8.85, 11.15); lo, hi = .95, 3.55
     segs = [(-.95, wins[0][0]), (2.95, 3.15), (5.55, 5.75), (8.15, door[0]), (door[1], y1)]
-    for p, q in segs: bx(-1.35, -.5, p, q, -.42, top, cream, 0)
-    bx(-1.35, -.5, wins[0][0], wins[-1][1], hi, top, cream, 0); bx(-1.35, -.5, wins[0][0], wins[-1][1], -.42, lo, cream, 0); bx(-1.35, -.5, door[0], door[1], 2.75, top, cream, 0)
+    for p, q in segs: bx(-.86, -.5, p, q, -.42, top, cream, 0)
+    for p, q in wins: bx(-.86, -.5, p, q, hi, top, cream, 0); bx(-.86, -.5, p, q, -.42, lo, cream, 0)
+    bx(-.86, -.5, door[0], door[1], 2.75, top, cream, 0)
     skyA = mat('skyA', '#2b2a63', emit=.9); skyB = mat('skyB', '#6a4b9a', emit=.9); skyC = mat('skyC', '#d9738a', emit=.9); skyD = mat('skyD', '#f3a673', emit=.9)
     def night(p, q, z0, z1):
         cuts = [(-1, 1.45, skyD), (1.45, 1.95, skyC), (1.95, 2.6, skyB), (2.6, 9, skyA)]
         for za, zb_, m in cuts:
             u, v = max(za, z0), min(zb_, z1)
-            if v > u: bx(-1.34, -1.33, p, q, u, v, m, 0)
+            if v > u: bx(-.855, -.85, p, q, u, v, m, 0)
     for p, q in wins: night(p, q, lo, hi)
     night(*door, 0, 2.75)
     # moon, clouds, houses
-    sector(0, 0, 0, .50, 0, 2 * pi, 0, .01, mat('moon', '#fff3cf', emit=2.0), 48).matrix_world = Item.cur.m @ SIDE(4.55, 2.85, -1.32); [setattr(sector(0, 0, 0, r, 0, 2 * pi, 0, .01, mat('crater', '#f0d99a', emit=1.5), 24), 'matrix_world', Item.cur.m @ SIDE(4.55 + a_, 2.85 + b_, -1.305)) for a_, b_, r in ((.18, .12, .09), (-.15, -.1, .12), (.05, -.28, .06))]
+    sector(0, 0, 0, .50, 0, 2 * pi, 0, .01, mat('moon', '#fff3cf', emit=2.0), 48).matrix_world = Item.cur.m @ SIDE(3.85, 2.42, -.848); [setattr(sector(0, 0, 0, r, 0, 2 * pi, 0, .01, mat('crater', '#f0d99a', emit=1.5), 24), 'matrix_world', Item.cur.m @ SIDE(3.85 + a_, 2.42 + b_, -.84)) for a_, b_, r in ((.18, .12, .09), (-.15, -.1, .12), (.05, -.28, .06))]
     q = random.Random(4); y = .3
     while y < 11.3:
-        w_ = q.uniform(.55, 1.0); h = q.uniform(1.5, 2.5); m = mat('town%d' % q.randrange(3), ('#1f2350', '#2b2a5e', '#181c42')[q.randrange(3)], .9); bx(-1.31, -1.29, y, y + w_, 0, h, m, 0)
-        if q.random() < .5: extrude([(-w_ / 2, 0), (w_ / 2, 0), (0, .3)], .02, 0, 0, 0, m, edge=0).matrix_world = Item.cur.m @ SIDE(y + w_ / 2, h, -1.31)
+        w_ = q.uniform(.55, 1.0); h = q.uniform(1.35, 2.0); m = mat('town%d' % q.randrange(3), ('#262a66', '#35327a', '#1d2150')[q.randrange(3)], .9); bx(-.835, -.82, y, y + w_, 0, h, m, 0)
+        if q.random() < .5: extrude([(-w_ / 2, 0), (w_ / 2, 0), (0, .3)], .02, 0, 0, 0, m, edge=0).matrix_world = Item.cur.m @ SIDE(y + w_ / 2, h, -.838)
         for i in range(int(w_ / .2)):
             for j in range(int(h / .28)):
-                if q.random() < .45: bx(-1.288, -1.28, y + .06 + i * .2, y + .16 + i * .2, .15 + j * .28, .30 + j * .28, mat('win%d' % (i % 2), ('#ffd27a', '#ffb35c')[i % 2], emit=1.5), 0)
+                if q.random() < .45: bx(-.818, -.812, y + .06 + i * .2, y + .16 + i * .2, .15 + j * .28, .30 + j * .28, mat('win%d' % (i % 2), ('#ffd27a', '#ffb35c')[i % 2], emit=1.5), 0)
         y += w_ + q.uniform(-.08, .1)
-    for s in range(26): yy = q.uniform(.5, 8.2); zz = q.uniform(2.7, 3.5); (abs(yy - 4.55) > .6) and bx(-1.325, -1.32, yy, yy + .03, zz, zz + .03, mat('star', '#fff0c0', emit=2), 0)
+    for s in range(26): yy = q.uniform(.5, 8.2); zz = q.uniform(2.7, 3.5); (abs(yy - 3.85) > .6) and bx(-.848, -.843, yy, yy + .03, zz, zz + .03, mat('star', '#fff0c0', emit=2), 0)
     # window frames, sills with herbs, a scalloped blind
     for p, q_ in wins:
         for yy in (p, (p + q_) / 2, q_): bx(-.66, -.46, yy - .05, yy + .05, lo, hi, green, .015)
@@ -230,7 +233,7 @@ def make():
     # sliding door
     d0, d1 = door; dm = (d0 + d1) / 2
     for yy in (d0, d1): bx(-.70, -.42, yy - .09, yy + .09, 0, 2.75, green, .025)
-    bx(-.70, -.38, d0 - .12, d1 + .12, 2.66, 3.06, green, .035); bx(-.39, -.37, d0 + .0, d1 - .0, 2.70, 2.73, warm, 0); text('OPEN LATE', .27, .05, mat('letters', '#fff1cf', emit=1.5), SIDE(dm, 2.88, -.36))
+    bx(-.70, -.38, d0 - .12, d1 + .12, 2.66, 3.06, green, .035); bx(-.39, -.37, d0 + .0, d1 - .0, 2.70, 2.73, warm, 0); text('OPEN LATE', .25, .02, M['letters'], SIDE(dm, 2.88, -.36))
     for p, q_ in ((d0 + .08, dm - .28), (dm + .28, d1 - .08)):
         for a_, b_, c_, d_ in ((p, p + .06, .03, 2.66), (q_ - .06, q_, .03, 2.66), (p, q_, .03, .14), (p, q_, 2.56, 2.66)): bx(-.62, -.54, a_, b_, c_, d_, brass, .01)
         add(mesh([(-.58, -p, .1), (-.58, -q_, .1), (-.58, -q_, 2.6), (-.58, -p, 2.6)], [(0, 1, 2, 3)]), mat('pane', '#d9f2f5', .05, trans=.88)); sector(0, 0, 0, .15, 0, 2 * pi, 0, .015, flesh, 32).matrix_world = Item.cur.m @ SIDE((p + q_) / 2, 1.35, -.56)
@@ -255,15 +258,15 @@ def make():
     for i in range(24): xx = f0 + .2 + i * (f1 - f0 - .4) / 23; bx(xx - .1, xx + .1, -.455, -.445, .07, .10, ink, 0)
     for xx in (f0 - .02, f1 + .02): bx(xx - .07, xx + .07, -.55, -.40, 0, zt + .1, wood, .02)
     for xx in (o0 - .02, o1 + .02): bx(xx - .07, xx + .07, -.55, -.40, 0, 2.62, wood, .02)
-    bx(-1.6, -.40, -1.6, y1 + .04, top, top + .22, wood, .03); bx(-.42, x1 + .04, -1.6, -.40, top, top + .22, wood, .03); bx(-.42, -.40, -.4, y1, top + .03, top + .07, brass, 0); bx(-.4, x1, -.42, -.40, top + .03, top + .07, brass, 0)
+    cap = mat('cap', '#143d34', .35, coat=.4); bx(-1.08, -.40, -1.28, y1 + .04, top, top + .2, cap, .03); bx(-.41, x1 + .04, -1.28, -.40, top, top + .199, cap, .03); bx(-.42, -.40, -.4, y1, top + .03, top + .07, brass, 0); bx(-.4, x1, -.42, -.40, top + .03, top + .07, brass, 0)
     bx(-.5, -.45, -.42, y1 - .06, top - .06, top - .015, warm, 0); bx(-.42, x1 - .06, -.5, -.45, top - .06, top - .015, warm, 0)
-    bx(-1.55, -.5, y1 - .001, y1 + .03, -.42, top, wood, .01); bx(x1 - .001, x1 + .03, -1.55, -.5, -.42, top, wood, .01)
+    bx(-1.05, -.5, y1 - .001, y1 + .03, -.42, top, cap, .01); bx(x1 - .001, x1 + .03, -1.25, -.5, -.42, top, cap, .01)
 
     # ---- light: even and warm, cool out of the fridges, orange from the oven
     studio(strength=.72)
     for i in range(3): area((f0 + (i + .5) * (f1 - f0) / 3, -.42, 1.7), (f0 + (i + .5) * (f1 - f0) / 3, 2.2, 0), 2.6, 1.6, 75, '#c4f0ff')
     lamp(mid, .1, 1.3, 60, '#ff9a48', .25); area((mid, 0, 2.5), (mid, 1.8, 0), 3.6, .6, 70, '#ffd49a')
-    for s in range(3): lamp(3.6 + s * 2.3, .15, 3.4, 13, '#ffd0a8', .3)
+    for s in range(3): lamp(3.6 + s * 2.3, .15, 3.3, 8, '#ffd0a8', .3)
     lamp(1.75, .2, 3.35, 12, '#ff8a78', .3)
     area((-.42, 10, 2.5), (1.6, 10, 0), 2, .5, 45, '#ffd49a')
     area((14, 6.5, 5), (14, 6.5, 0), 2.2, 2.2, 130, '#ffcf96'); area((9, 5, 6), (9, 5, 0), 2.6, 2.6, 150, '#fff0d8')

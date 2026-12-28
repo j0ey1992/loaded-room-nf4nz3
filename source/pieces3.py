@@ -21,7 +21,7 @@ def table():
     marble=mat('marb','#f5efe2',.16,kind='marble',color2='#b9a893',coat=.5);disc(.44,.05,0,0,.585,marble,.018,seg=56);loop(.442,.61,p['brass'],.014,n=57)
     # two cups, a slice of melon on a plate
     disc(.11,.012,-.14,-.12,.636,p['white'],.004,seg=24);lathe([(.035,0),(.06,.03),(.066,.08),(.06,.08),(.055,.05)],-.14,-.12,.648,p['white'],24,cap=False);disc(.058,.004,-.14,-.12,.715,c_('#6b3a1e',.2),.001,seg=20);tube([(-.075,-.12,.71),(-.045,-.12,.70),(-.05,-.12,.675),(-.08,-.12,.665)],.009,p['white'],res=2)
-    disc(.15,.014,.16,.06,.636,c_('#2f8f7a',.25),.005,seg=28);n=count();melonslice(.15,.055,Matrix());group(n,T(.16,.06,.66+.13,rx=pi/2-.25,rz=.6))
+    disc(.15,.014,.16,.06,.636,c_('#2f8f7a',.25),.005,seg=28);n=count();melonslice(.15,.055,Matrix());group(n,T(.16,.06,.66+.13,rx=pi/2-.35,rz=pi/4))
     lathe([(.03,0),(.045,.03),(.02,.09),(.028,.11)],-.12,.2,.636,c_('#ee5145',.2),18);V,F,C=[],[],[];[blossom(V,F,C,T(-.12+x,.2+y,.82+z,rx=x*6,ry=y*6),.055,'#f4a6b4','#fff0ee') for x,y,z in((-.05,0,0),(.05,.02,.02),(0,-.04,.05))];coloured(V,F,C,mat('leaf',rough=.55,attr=True));[tube([(-.12,.2,.72),(-.12+x,.2+y,.82+z)],.006,p['rind'],res=1) for x,y,z in((-.05,0,0),(.05,.02,.02),(0,-.04,.05))]
     ship('table',768)
 @piece
@@ -73,7 +73,7 @@ def trolleys():
 def flowers():
     p=fresh('flowers',6);W=1.9
     for y,z,h in((-.27,0,.16),(.06,0,.38),(.34,0,.60)):box(W,.30,h,0,y,z,p['wood'],.015,seg=2);box(W-.02,.016,.03,0,y-.152,h-.045,p['brass'],.005,seg=1)
-    cols=(('#d8395a','#ffa9b8'),('#f2a02c','#ffe28a'),('#8a4fc0','#dcb8ff'),('#f7f0e4','#ffffff'),('#ee5145','#ffb59c'),('#f08a9c','#ffe3e6'),('#f4d35e','#fff3b8'),('#5a6fd0','#c3d0ff'))
+    cols=(('#c81f4a','#ff5c80'),('#e88a10','#ffc53a'),('#7a35b8','#b97af2'),('#f3e2cf','#fffaf0'),('#d93226','#ff7a5a'),('#ee5f86','#ffb3c6'),('#f0b91e','#ffe45c'),('#3f57c8','#8ea6ff'))
     V,F,C=[],[],[];i=0
     for y,z in((-.28,.16),(.05,.38),(.34,.60)):
         for j in range(4):
@@ -82,11 +82,11 @@ def flowers():
             for k in range(9):a=k*2.4+q.random();oleaf((x,y,z+.2),a,.75,.24,.10)
             for k in range(8):
                 a=k*2.4;r=.045*math.sqrt(k)*1.05;d=Vector((math.cos(a)*r*5,math.sin(a)*r*5,1.0));M0=upon((x+r*math.cos(a)*1.1,y+r*math.sin(a)*1.1,z+.46-.25*r),d,a)
-                if i%3==0:peony(V,F,C,M0,.085,(c,c,(c[1],c[1])),rings=((6,1,.18),(5,.7,.4)),seed=k)
-                elif i%3==1:blossom(V,F,C,M0,.085,*c,n=6)
-                else:peony(V,F,C,M0,.07,(c,),rings=((5,1,.6),(4,.7,.9)),seed=k)
+                if i%3==0:peony(V,F,C,M0,.10,(c,c,(c[1],c[1])),rings=((6,1,.18),(5,.7,.4)),seed=k)
+                elif i%3==1:blossom(V,F,C,M0,.10,*c,n=6)
+                else:peony(V,F,C,M0,.085,(c,),rings=((5,1,.6),(4,.7,.9)),seed=k)
             i+=1
-    coloured(V,F,C,mat('petal',rough=.6,attr=True))
+    coloured(V,F,C,mat('petal',rough=.6,attr=True,ao=.25))
     ship('flowers',1536)
 @piece
 def gumball():

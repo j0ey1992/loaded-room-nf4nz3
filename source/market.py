@@ -82,7 +82,8 @@ def ship(name,size=1536,groups=None):
         inv=o.matrix_world.inverted();a=n.data.attributes.new('loc','FLOAT_VECTOR','POINT');a.data.foreach_set('vector',np.array([inv@v.co for v in n.data.vertices],dtype=np.float32).ravel())
     for o in it.objs:bpy.data.objects.remove(o,do_unlink=True)
     order=['']+list(groups or {})
-    piles={k:[n for i,n in enumerate(made) if LAY.get(i,[''])[0]==k] for k in order}
+    see=lambda n:n.material_slots and n.material_slots[0].material.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value<.99
+    order.append('glass');piles={k:[n for i,n in enumerate(made) if ('glass' if see(n) else LAY.get(i,[''])[0])==k] for k in order}
     for m in list(bpy.data.materials):
         if not m.use_nodes:continue
         nt=m.node_tree
@@ -116,10 +117,12 @@ def ship(name,size=1536,groups=None):
         elif k.is_linked:nt.links.new(k.links[0].from_socket,e.inputs[0])
         else:e.inputs[0].default_value=k.default_value
         # wider, softer shade in the depths between things
-        ao=nt.nodes.new('ShaderNodeAmbientOcclusion');ao.samples=8;ao.inputs['Distance'].default_value=.32;mr=nt.nodes.new('ShaderNodeMapRange');mr.inputs[1].default_value=.15;mr.inputs[2].default_value=.8;mr.inputs[3].default_value=.42;nt.links.new(ao.outputs['AO'],mr.inputs[0])
+        ao=nt.nodes.new('ShaderNodeAmbientOcclusion');ao.samples=8;ao.inputs['Distance'].default_value=.32;mr=nt.nodes.new('ShaderNodeMapRange');mr.inputs[1].default_value=.15;mr.inputs[2].default_value=.8;mr.inputs[3].default_value=.78 if m.name.startswith('petal') else .42;nt.links.new(ao.outputs['AO'],mr.inputs[0])
         if em<=.5:nt.links.new(mr.outputs[0],e.inputs[1])
         nt.links.new(e.outputs[0],nt.nodes['Material Output'].inputs[0]);t=nt.nodes.new('ShaderNodeTexImage');t.image=img;nt.nodes.active=t
-    S.render.engine='CYCLES';S.cycles.samples=8;S.cycles.device='CPU';S.render.bake.margin=3;bpy.ops.object.bake(type='EMIT');img.filepath_raw='/tmp/%s.png'%name;img.file_format='PNG';img.save()
+    S.render.engine='CYCLES';S.cycles.samples=8;S.cycles.device='CPU';S.render.bake.margin=3
+    for j in J:j.hide_render=j.name=='glass';j.select_set(j.name!='glass')  # glass throws no shade on what is behind it
+    bpy.context.view_layer.objects.active=next(j for j in J if j.name!='glass');bpy.ops.object.bake(type='EMIT');img.filepath_raw='/tmp/%s.png'%name;img.file_format='PNG';img.save()
     keys={}
     def final(k):
         r,me,co,em,al,c=k
