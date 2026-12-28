@@ -8,9 +8,8 @@ want=sys.argv[-1].split(',') if not sys.argv[-1].endswith('.py') else None
 P=[]
 def piece(f):P.append(f);return f
 def melontop(r,z,p,t=.11):
-    "A round cushion like half a melon seen from above: coral velvet, a pale ring, a green rind."
-    lathe([(r*.9,0),(r,.02),(r*1.02,t*.5),(r*.99,t*.85),(r*.95,t*.95)],0,0,z,mat('rindv','#2f7d4a',.55,sheen=.3,bump=.2),40);lathe([(r*.96,t*.5),(r*.96,t*.93),(r*.9,t*1.02),(r*.86,t*1.02)],0,0,z,mat('creamv','#e9efc0',.6),40,cap=False);lathe([(r*.88,t*.6),(r*.88,t),(r*.8,t*1.13),(r*.4,t*1.2),(.001,t*1.16)],0,0,z,mat('fleshv','#ec5348',.62,sheen=.35,bump=.2,scale=120),40,cap=False)
-    for i in range(8):a=i*pi/4;o=sph(.012,.02,.008,r*.58*math.cos(a),r*.58*math.sin(a),z+t*1.18,p['ink'],8,5,Matrix.Rotation(a-pi/2,4,'Z'))
+    "A round red cushion with a steel ring."
+    lathe([(r*.9,0),(r,.02),(r,t*.5),(r*.96,t*.95),(r*.8,t*1.1),(.001,t*1.14)],0,0,z,mat('fleshv','#d8332f',.5,sheen=.3,bump=.15,scale=120),36,cap=False);loop(r*1.0,z+.03,p['steel'],.013,n=37)
 @piece
 def stool():
     p=fresh('stool');lathe([(.27,0),(.28,.02),(.27,.045),(.2,.07),(.07,.10),(.045,.14),(.04,.30),(.065,.33),(.04,.36),(.045,.44),(.16,.485)],0,0,0,p['brass'],36);lathe([(.285,0),(.285,.02)],0,0,0,p['ink'],36);loop(.17,.22,p['brass'],.016,n=33);[tube([(0,0,.22),(.17*math.cos(a),.17*math.sin(a),.22)],.012,p['brass'],res=2) for a in(.8,.8+2*pi/3,.8+4*pi/3)];melontop(.33,.47,p)
@@ -26,14 +25,11 @@ def table():
     ship('table',768)
 @piece
 def bench():
-    p=fresh('bench');W=2.92;vel=mat('velvet','#ec5348',.62,sheen=.4,bump=.2,scale=130);deep=mat('velvet2','#1f6a4e',.6,sheen=.3,bump=.2,scale=130)
-    slab(W-.14,.62,.12,.06,0,.0,0,p['ink'],.01);slab(W-.02,.74,.22,.08,0,-.01,.10,p['wood'],.025);tube([(-W/2+.05,-.385,.21),(W/2-.05,-.385,.21)],.014,p['brass'],res=2)
+    p=fresh('bench');W=2.92;vel=mat('velvet','#d8332f',.62,sheen=.4,bump=.2,scale=130);deep=mat('velvet2','#1f6a4e',.6,sheen=.3,bump=.2,scale=130)
+    slab(W-.14,.62,.12,.06,0,.0,0,p['ink'],.01);slab(W-.02,.74,.22,.08,0,-.01,.10,p['steel'],.025);tube([(-W/2+.05,-.385,.21),(W/2-.05,-.385,.21)],.014,p['brass'],res=2)
     for i in range(3):pad(.93,.70,.19,.08,-.955+i*.955,-.05,.415,vel,crown=.03,piping=p['cream'],rings=12)
     n=count();box(W-.02,.13,.78,0,.36,.10,p['green'],.05,seg=3)
-    for i in range(3):  # each back is half a melon, standing up
-        x=-.955+i*.955;k=count();PP=[(-.45,0),(.45,0)]+[(.45*math.cos(a),.18+.42*math.sin(a)) for a in np.linspace(0,pi,24)]
-        extrude(PP,.10,0,0,-.05,deep,edge=.03,seg=3);extrude([(x_*.88,z*.88+.035) for x_,z in PP],.06,0,0,.03,mat('creamv','#e9efc0',.6),edge=.02,seg=2);extrude([(x_*.80,z*.80+.06) for x_,z in PP],.07,0,0,.045,vel,edge=.028,seg=3)
-        [sph(.018,.032,.012,.24*math.cos(a),.18+.21*math.sin(a),.117,p['ink'],8,5,Matrix.Rotation(a-pi/2,4,'Z')) for a in np.linspace(.35,pi-.35,5)];group(k,T(x,.27,.50,rx=pi/2-.10))
+    for i in range(3):pad(.93,.56,.16,.07,-.955+i*.955,.25,.78,vel,crown=.03,piping=p['cream'],rings=8,rx=pi/2-.10)
     layer(n,'LS_SeatBack')
     for s,nm in((-1,'LS_SeatLeft'),(1,'LS_SeatRight')):n=count();slab(.09,.70,.50,.04,s*(W/2-.045),-.01,.14,p['green'],.03);slab(.11,.72,.05,.05,s*(W/2-.05),-.01,.63,p['wood'],.02);layer(n,nm)
     ship('bench',1536,groups=('LS_SeatBack','LS_SeatLeft','LS_SeatRight','LS_front'))
@@ -66,7 +62,7 @@ def cart():
 @piece
 def trolleys():
     p=fresh('trolleys')
-    for i,y in enumerate(np.linspace(-.92,.78,6)):trolley(p,y=y or .001,handle=('#ee5145','#7cc46a','#f4d35e')[i%3])
+    for i,y in enumerate(np.linspace(-.92,.78,6)):trolley(p,y=y or .001,handle='#16894a')
     for s in(-1,1):tube([(s*.45,-1.3,.03),(s*.45,1.3,.03)],.028,p['brass'],res=3);[tube([(s*.45,q*1.3,0),(s*.45,q*1.3,.55)],.028,p['brass'],res=3) for q in(-1,1)];[ball(.045,s*.45,q*1.3,.58,p['flesh']) for q in(-1,1)]
     ship('trolleys',1536)
 @piece
@@ -77,12 +73,12 @@ def flowers():
     V,F,C=[],[],[];i=0
     for y,z in((-.28,.16),(.05,.38),(.34,.60)):
         for j in range(4):
-            x=-.69+j*.46+(.0 if i%8<4 else .0);n=count();lathe([(.105,0),(.13,.16),(.142,.24),(.15,.25),(.14,.26),(.12,.2)],x,y,z,c_(('#8fb8b0','#e9d9b8','#2f8f7a','#b9c3cc')[(i*3+j)%4],.35),22);loop(.128,z+.13,p['brass'],.007,x=x,y=y,n=23)
+            x=-.69+j*.46+(.0 if i%8<4 else .0);n=count();lathe([(.105,0),(.13,.16),(.142,.24),(.15,.25),(.14,.26),(.12,.2)],x,y,z,c_('#3a4048',.4),22);loop(.128,z+.13,p['brass'],.007,x=x,y=y,n=23)
             c=cols[(i*3+1)%8];q=random.Random(i)
-            for k in range(9):a=k*2.4+q.random();oleaf((x,y,z+.2),a,.75,.24,.10)
+            for k in range(5):a=k*1.26+q.random();oleaf((x,y,z+.2),a,.75,.24,.12,rib=False)
             for k in range(8):
                 a=k*2.4;r=.045*math.sqrt(k)*1.05;d=Vector((math.cos(a)*r*5,math.sin(a)*r*5,1.0));M0=upon((x+r*math.cos(a)*1.1,y+r*math.sin(a)*1.1,z+.46-.25*r),d,a)
-                if i%3==0:peony(V,F,C,M0,.10,(c,c,(c[1],c[1])),rings=((6,1,.18),(5,.7,.4)),seed=k)
+                if i%3==0:peony(V,F,C,M0,.10,(c,c,(c[1],c[1])),rings=((6,1,.18),(4,.6,.4)),seed=k)
                 elif i%3==1:blossom(V,F,C,M0,.10,*c,n=6)
                 else:peony(V,F,C,M0,.085,(c,),rings=((5,1,.6),(4,.7,.9)),seed=k)
             i+=1
@@ -102,13 +98,13 @@ def gumball():
     ship('gumball',1024)
 @piece
 def tree():
-    p=fresh('tree',12);lathe([(.24,0),(.26,.02),(.31,.30),(.335,.36),(.335,.42),(.30,.42),(.28,.36)],0,0,0,mat('pot','#e9dcc0',.25,coat=.5),44);[loop(r,z,p['brass'],.012,n=41) for r,z in((.264,.04),(.337,.39))]
+    p=fresh('tree',12);lathe([(.24,0),(.26,.02),(.31,.30),(.335,.36),(.335,.42),(.30,.42),(.28,.36)],0,0,0,mat('pot','#4a525b',.25,coat=.5),44);[loop(r,z,p['brass'],.012,n=41) for r,z in((.264,.04),(.337,.39))]
     for i in range(8):n=count();melonslice(.075,.016,FACE(0,-.293,.24));group(n,Matrix.Rotation(i*pi/4,4,'Z'))
     disc(.29,.03,0,0,.36,mat('soil','#3a2618',.95,bump=1),.008,seg=30);bark=mat('bark','#7a5234',.8,bump=.8,scale=40);limb([(0,0,.36),(.03,.01,.65),(-.02,0,.95),(.0,0,1.25)],.045,.03,bark,res=5);limb([(0,0,.8),(.12,.05,1.0),(.2,.1,1.2)],.026,.014,bark,res=4);limb([(0,0,.85),(-.12,-.06,1.05),(-.22,-.08,1.25)],.026,.014,bark,res=4)
     V,F,C=[],[],[];q=random.Random(5);G_=(('#1f6b3a','#4fa352'),('#2a7d43','#74bf5a'),('#5aa648','#b4dd6e'))
     for x,y,z,r in((0,0,1.42,.33),(.24,.12,1.25,.24),(-.25,-.08,1.28,.25),(.06,-.24,1.24,.24),(-.05,.25,1.27,.24)):cloud(V,F,C,x,y,z,r,r*.85,G_,mat('core','#1a4a2b',.9),q,L=(.10,.16),dens=620,wide=.36)
     coloured(V,F,C,mat('leaf',rough=.42,attr=True),smooth=False)
-    for x,y,z in((.30,-.18,1.18),(-.02,-.47,1.18),(.40,.05,1.36),(-.2,-.33,1.36),(.2,-.25,1.52),(.43,.24,1.14),(-.42,-.22,1.18),(.12,.1,1.74),(-.4,.12,1.42),(-.1,.47,1.3),(.22,.38,1.40)):lemon(x,y,z,.062)
+    for x,y,z in((.30,-.18,1.18),(-.02,-.47,1.18),(.40,.05,1.36),(-.2,-.33,1.36),(.2,-.25,1.52),(.43,.24,1.14),(-.42,-.22,1.18),(.12,.1,1.74),(-.4,.12,1.42),(-.1,.47,1.3),(.22,.38,1.40)):None
     ship('tree',1024)
 for f in P:
     if want is None or f.__name__.replace('_','-') in want:f()

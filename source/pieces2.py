@@ -5,11 +5,8 @@ def piece(f):P.append(f);return f
 
 def till(name,no,seed):
     p=fresh(name,seed);grey=mat('belt','#2b2f38',.6,bump=.6,scale=120)
-    slab(2.84,.72,.10,.12,0,0,0,p['ink'],.01);slab(2.92,.80,.56,.2,0,0,.09,p['cream'],.03);slab(2.94,.82,.09,.2,0,0,.09,p['green'],.02)
-    for i in range(24):  # upright ribs on the front, the hotel's own trick against bare boxes
-        x=-1.2+i*.104
-        for s in(-1,1):box(.05,.025,.38,x,s*.402,.22,p['rind'] if i%6==0 else p['green'],.01,seg=1)
-    ringline(outline(2.94,.82,.2,8)[::4],.014,p['brass'],0,0,.645);slab(2.96,.84,.06,.21,0,0,.65,p['wood'],.02)
+    slab(2.84,.72,.10,.12,0,0,0,p['ink'],.01);slab(2.92,.80,.56,.08,0,0,.09,p['cream'],.02);slab(2.94,.82,.20,.08,0,0,.27,p['green'],.012)
+    ringline(outline(2.94,.82,.08,8)[::4],.014,p['brass'],0,0,.645);slab(2.96,.84,.06,.08,0,0,.65,p['steel'],.012)
     slab(1.62,.52,.03,.05,-.58,.02,.705,grey,.01)
     for i in range(13):box(.006,.5,.004,-1.34+i*.127,.02,.735,p['rubber'],0)
     for s in(-1,1):tube([(-1.4,.02+s*.28,.735),(.24,.02+s*.28,.735)],.018,p['steel'],res=2)
@@ -43,14 +40,16 @@ def till(name,no,seed):
 def till_1():till('till-1',1,3)
 @piece
 def till_2():till('till-2',2,5)
+@piece
+def till_3():till('till-3',3,8)
 
 @piece
 def bakery():
     p=fresh('bakery',4);L=3.92;glass=mat('glass','#d8f1f0',.05,trans=.84)
-    slab(L-.08,.72,.10,.06,0,0,0,p['ink'],.01);slab(L,.8,.42,.08,0,0,.09,p['wood'],.02)
-    for i in range(20):box(.12,.03,.30,-1.8+i*.1895,-.402,.15,p['flesh'] if i%2 else p['cream'],.01,seg=1)
+    slab(L-.08,.72,.10,.06,0,0,0,p['ink'],.01);slab(L,.8,.42,.05,0,0,.09,p['steel'],.02)
+    for i in range(20):box(.12,.03,.30,-1.8+i*.1895,-.402,.15,p['cream'],.004,seg=1)
     for i in range(4):
-        box(.03,.12,.30,L/2,-.27+i*.18,.15,p['flesh'] if i%2 else p['cream'],.01,seg=1)
+        box(.03,.12,.30,L/2,-.27+i*.18,.15,p['cream'],.01,seg=1)
     ringline(outline(L+.01,.81,.08,8)[::6],.016,p['brass'],0,0,.50);slab(L-.04,.76,.03,.06,0,0,.51,p['white'],.01)
     for z in(.54,.80):
         if z>.6:box(L-.2,.40,.015,0,.10,z-.015,mat('gs','#dff3f0',.08,trans=.55),.003,seg=1)
@@ -82,7 +81,7 @@ def bakery():
     add(mesh([(-L/2+.05,-.36,.54),(L/2-.05,-.36,.54),(L/2-.05,-.36,.80),(-L/2+.05,-.36,.80)],[(0,1,2,3)]),glass)
     for s in(-1,1):
         tube([(s*(L/2-.04),-.36,.52),(s*(L/2-.04),-.36,.80)]+[(s*(L/2-.04),-.36+.22*(1-math.cos(a)),.80+.22*math.sin(a)) for a in np.linspace(0,pi/2,8)]+[(s*(L/2-.04),.36,1.02)],.018,p['brass'],res=3)
-    box(L,.46,.045,0,.14,1.02,p['wood'],.015,seg=2);tube([(-L/2+.05,-.13,1.035),(L/2-.05,-.13,1.035)],.016,p['brass'],res=3);tube([(-L/2+.1,-.30,.985),(L/2-.1,-.30,.985)],.0001,p['glow'],res=1)
+    box(L,.46,.045,0,.14,1.02,p['steel'],.015,seg=2);tube([(-L/2+.05,-.13,1.035),(L/2-.05,-.13,1.035)],.016,p['brass'],res=3);tube([(-L/2+.1,-.30,.985),(L/2-.1,-.30,.985)],.0001,p['glow'],res=1)
     # on top: a cake stand with a glass bell, a stack of bread and a little bell
     lathe([(.10,0),(.10,.015),(.025,.03),(.02,.14),(.17,.16),(.175,.175)],-1.2,.14,1.065,p['brass'],28);lathe([(.12,0),(.125,.10),(.001,.11)],-1.2,.14,1.24,c_('#7a4326',.3),24);[sph(.025,.025,.025,-1.2+.08*math.cos(a),.14+.08*math.sin(a),1.365,c_('#f6e7c6'),8,6) for a in np.linspace(0,2*pi,7)[:-1]]
     n=count();lathe([(.13,0),(.2,.1),(.21,.115),(.17,.1)],0,0,0,p['pale'],22);[loaf(-.03+.05*j,-.06+.05*j,.10+.03*(j%2),.38,.1,.1,.6+.35*j) for j in range(4)];group(n,T(1.25,.14,1.065))
@@ -92,9 +91,8 @@ def bakery():
 @piece
 def freezer():
     p=fresh('freezer',9);L=2.9
-    slab(L-.1,.76,.08,.1,0,0,0,p['ink'],.01);slab(L,.86,.56,.13,0,0,.07,p['white'],.03);slab(L+.012,.872,.13,.135,0,0,.12,mat('teal','#2f9c97',.3,coat=.5),.02);ringline(outline(L+.012,.872,.135,8)[::4],.012,p['brass'],0,0,.255)
-    for i in range(5):  # painted ice lollies on the front
-        n=count();c=('#ee5145','#f4d35e','#7cc46a','#8a4fa3','#f58a1f')[i];extrude([(x*.9,z) for x,z in outline(.13,.22,.06,5)[::3]],.03,0,.05,0,c_(c),edge=.006,seg=1);box(.03,.02,.08,0,-.12,.0,p['pale'],.004,seg=1);group(n,FACE(-1.1+i*.55,-.432,.43)@T(0,0,0,rz=.18*(-1)**i))
+    slab(L-.1,.76,.08,.1,0,0,0,p['ink'],.01);slab(L,.86,.56,.13,0,0,.07,p['white'],.03);slab(L+.012,.872,.13,.135,0,0,.12,mat('teal','#1f7fc0',.3,coat=.5),.02);ringline(outline(L+.012,.872,.135,8)[::4],.012,p['brass'],0,0,.255)
+    text('FROZEN FOOD',.2,.012,p['white'] if 0 else mat('teal','#1f7fc0'),FACE(0,-.436,.44))
     slab(L-.02,.84,.07,.13,0,0,.62,p['steel'],.015);box(L-.24,.62,.03,0,0,.665,mat('frost','#d9f4fb',.6),0);
     for i in range(1,4):box(.03,.62,.05,-L/2+.12+i*(L-.24)/4,0,.67,p['white'],.006,seg=1)
     for i in range(4):

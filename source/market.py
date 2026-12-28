@@ -1,4 +1,4 @@
-"""Shared shop kit of Moonmelon Market: colours, goods for the shelves, lettering, and the export (colours, grain and creases are painted into one picture per piece)."""
+"""Shared shop kit of the supermarket: colours, goods for the shelves, lettering, and the export (colours, grain and creases are painted into one picture per piece)."""
 import sys,os,math
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,os.path.join(HERE,'..','plugins/loaded-creator/skills/furniture/workshop'))
 import bpy,random
@@ -7,18 +7,25 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 import kit
 from kit import *
 from parts import *
+_box=box
+def box(w,d,h,x,y,z,m,r=.03,seg=4,**k):
+    if seg==1 and min(w,d,h)<.13:r=0  # small things: a rounded edge could not be seen
+    o=_box(w,d,h,x,y,z,m,r,seg,**k)
+    if not r:o.data.shade_flat()
+    return o
 ROOT=os.path.join(HERE,'..');FONT='/usr/share/fonts/opentype/inter/InterDisplay-Black.otf'
-G='#1d5b47';RIND='#7cc46a';FLESH='#ee5145';CREAM='#f6e7c6';BRASS='#dca24a';WOOD='#8a5230';INK='#1f232c'
+G='#16894a';RIND='#dfe5e6';FLESH='#e23b35';CREAM='#f3f5f4';BRASS='#b4bdc3';WOOD='#8a5a36';INK='#23272e'
 def pal():
     return dict(green=mat('green',G,.3,coat=.6),rind=mat('rind',RIND,.4,coat=.3),flesh=mat('flesh',FLESH,.42,coat=.3),cream=mat('cream',CREAM,.38,coat=.3),brass=mat('brass',BRASS,.27,metal=.85),
-      wood=mat('wood',WOOD,.45,kind='wood',coat=.2),pale=mat('pale','#c98f55',.5,kind='wood'),ink=mat('ink',INK,.45),steel=mat('steel','#b9c3cc',.3,metal=.8),white=mat('white','#fbf6ea',.4),rubber=mat('rubber','#2a2d35',.7),
+      wood=mat('wood',WOOD,.45,kind='wood',coat=.2),pale=mat('pale','#eef1f1',.4,metal=.1),ink=mat('ink',INK,.45),steel=mat('steel','#b9c3cc',.3,metal=.8),white=mat('white','#fbf6ea',.4),rubber=mat('rubber','#2a2d35',.7),
       glow=mat('glow','#ffe3a8',emit=1.3),cool=mat('cool','#cdf3ff',emit=1.1))
 def text(s,size,depth,m,mw,align='CENTER',font=FONT):
     c=bpy.data.curves.new('t','FONT');c.body=s;c.size=size;c.extrude=depth/2;c.align_x=align;c.align_y='CENTER';c.resolution_u=3;c.bevel_depth=min(.008,depth/5);c.bevel_resolution=1;c.font=bpy.data.fonts.load(font,check_existing=True)
     o=bpy.data.objects.new('t',c);o.matrix_world=mw;return add(o,m,smooth=False)
 FACE=lambda x,y,z:T(x,y,z,rx=pi/2)            # towards -Y
 SIDE=lambda x,y,z:T(x,y,z,rx=pi/2,rz=pi/2)    # towards +X
-def melonslice(r,th,mw,ps=None,seeds=True,a0=pi,a1=2*pi,mats=None):
+def melonslice(r,th,mw,ps=None,seeds=True,a0=pi,a1=2*pi,mats=None,real=False):
+    if not real:return
     """The shop's sign: a slice of melon, round side down. It lies in the plane of mw and looks along its z."""
     p=pal() if mats is None else mats;n=count()
     def sector(r0,r1,h,m):
@@ -35,16 +42,16 @@ def melonslice(r,th,mw,ps=None,seeds=True,a0=pi,a1=2*pi,mats=None):
 # ---- goods
 LAB=('#e8503f','#f2a63a','#2f8f7a','#f4d35e','#3c6fb4','#8a4fa3','#f08a9c','#7cc46a')
 def c_(h,r=.45,**k):return mat('c'+h+str(r),h,r,coat=.25,**k)
-def tin(x,y,z,r,h,col,seg=12):
+def tin(x,y,z,r,h,col,seg=10):
     lathe([(r*.96,0),(r,.006),(r,h-.006),(r*.96,h),(r*.86,h-.008)],x,y,z,mat('tinm','#cfd6da',.28,metal=.8),seg);lathe([(r*1.025,h*.13),(r*1.025,h*.87)],x,y,z,c_(col),seg,cap=False);lathe([(r*1.04,h*.36),(r*1.04,h*.62)],x,y,z,c_('#fbf3df'),seg,cap=False)
 def carton(x,y,z,w,d,h,col,band='#fbf3df',rz=0):
     n=count();box(w,d,h,0,0,0,c_(col),.008,seg=1);s=-1 if y<=0 else 1
     box(w*.74,.006,h*.34,0,s*(d/2+.001),h*.42,c_(band),.002,seg=1);box(w*.5,.008,h*.1,0,s*(d/2+.002),h*.54,c_(R.choice(LAB)),.002,seg=1);disc(w*.2,.006,0,0,0,c_('#f4d35e'),.001,seg=14);o=Item.cur.objs[-1];o.matrix_world=Item.cur.m@T(0,s*(d/2+.004),h*.22,rx=pi/2);group(n,T(x,y,z,rz=rz))
-def bottle(x,y,z,r,h,col,cap='#f4d35e',lab='#fbf3df',seg=12):
+def bottle(x,y,z,r,h,col,cap='#f4d35e',lab='#fbf3df',seg=10):
     lathe([(r*.9,0),(r,.01),(r,h*.55),(r*.86,h*.65),(r*.38,h*.8),(r*.36,h*.92)],x,y,z,c_(col,.18),seg);lathe([(r*.44,h*.9),(r*.44,h)],x,y,z,c_(cap),seg);lathe([(r*1.03,h*.16),(r*1.03,h*.46)],x,y,z,c_(lab),seg,cap=False)
-def jar(x,y,z,r,h,col,lid='#e8503f',seg=12):
+def jar(x,y,z,r,h,col,lid='#e8503f',seg=10):
     lathe([(r*.88,0),(r,.015),(r,h*.72),(r*.84,h*.82)],x,y,z,c_(col,.15),seg);lathe([(r*.92,h*.8),(r*.94,h*.83),(r*.94,h*.98),(r*.88,h)],x,y,z,c_(lid),seg);lathe([(r*1.03,h*.2),(r*1.03,h*.55)],x,y,z,c_('#fbf3df'),seg,cap=False)
-def sph(rx,ry,rz,x,y,z,m,seg=13,k=8,M=Matrix()):
+def sph(rx,ry,rz,x,y,z,m,seg=11,k=7,M=Matrix()):
     o=lathe([(max(1e-3,math.cos(t)),math.sin(t)) for t in np.linspace(-pi/2,pi/2,k)],0,0,0,m,seg,cap=False);o.matrix_world=Item.cur.m@Matrix.Translation((x,y,z))@M@Matrix.Diagonal((rx,ry,rz,1));return o
 def ball(r,x,y,z,m,**k):return sph(r,r,r,x,y,z,m,18,10)
 def rot():return Matrix.Rotation(R.uniform(0,6.3),4,'Z')@Matrix.Rotation(R.uniform(-.5,.5),4,'X')
@@ -153,7 +160,7 @@ def ship(name,size=1536,groups=None):
     out=os.path.join(ROOT,'assets',name+'.glb');os.makedirs(os.path.dirname(out),exist_ok=True)
     bpy.ops.object.select_all(action='DESELECT')
     for j in J:j.select_set(True)
-    bpy.ops.export_scene.gltf(filepath=out,export_format='GLB',use_selection=True,export_yup=True,export_apply=True,export_animations=False,export_image_format='JPEG',export_jpeg_quality=84,export_extras=False,export_vertex_color='NONE' if 'export_vertex_color' in bpy.ops.export_scene.gltf.get_rna_type().properties else None)
+    bpy.ops.export_scene.gltf(filepath=out,export_format='GLB',use_selection=True,export_yup=True,export_apply=True,export_animations=False,export_image_format='JPEG',export_jpeg_quality=80,export_extras=False,export_vertex_color='NONE' if 'export_vertex_color' in bpy.ops.export_scene.gltf.get_rna_type().properties else None)
     tri=sum(len(p.vertices)-2 for j in J if j.type=='MESH' for p in j.data.polygons)
     print('SHIPPED %s size %.3f x %.3f, height %.4f levels, off centre %.3f %.3f, floor %.3f, %d triangles, %d KB'%(name,*(hi-lo)[:2],(hi[2])/.8165,(lo[0]+hi[0])/2,(lo[1]+hi[1])/2,lo[2],tri,os.path.getsize(out)//1024),flush=True)
 def cull(J):

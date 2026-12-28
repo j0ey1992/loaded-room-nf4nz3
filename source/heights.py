@@ -1,6 +1,6 @@
 """Reads the real height of every model, so that nothing is stretched."""
 import json,struct,glob,os
-T={'fruit':(3,3),'gondola-a':(4,1),'gondola-b':(4,1),'greens':(4,1),'till-1':(3,1),'till-2':(3,1),'bakery':(4,1),'freezer':(3,1),'bench':(3,1),'trolleys':(1,3),'flowers':(2,1)};H={}
+T={'fruit':(3,3),'gondola-a':(4,1),'gondola-b':(4,1),'gondola-c':(4,1),'fruitstand':(4,1),'till-3':(3,1),'greens':(4,1),'till-1':(3,1),'till-2':(3,1),'bakery':(4,1),'freezer':(3,1),'bench':(3,1),'trolleys':(1,3),'flowers':(2,1)};H={}
 for f in glob.glob('assets/*.glb'):
     n=os.path.basename(f)[:-4]
     if n=='room':continue
