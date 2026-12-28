@@ -24,7 +24,7 @@ def melonslice(r,th,mw,ps=None,seeds=True,a0=pi,a1=2*pi,mats=None):
     def sector(r0,r1,h,m):
         N=18 if r<.2 else 28;P=[(r1*math.cos(a0+(a1-a0)*i/N),r1*math.sin(a0+(a1-a0)*i/N)) for i in range(N+1)]
         if r0:P+=[(r0*math.cos(a1-(a1-a0)*i/N),r0*math.sin(a1-(a1-a0)*i/N)) for i in range(N+1)]
-        extrude(P,h,0,0,-h/2,m,edge=min(.012,h/4),seg=1 if r<.2 else 2)
+        o=extrude(P,h,0,0,-h/2,m,edge=0 if r<.2 else min(.012,h/4),seg=2);r<.2 and o.data.shade_flat()
     sector(0,r*.84,th,p['flesh']);sector(r*.83,r*.91,th*1.04,p['cream']);sector(r*.90,r,th*1.1,p['green'])
     if seeds:
         for q,k in((.62,5),(.34,3)):
