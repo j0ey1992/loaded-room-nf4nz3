@@ -58,17 +58,21 @@ def make():
     cool = mat('cool', '#d8f6ff', emit=2.4)
 
     # ---- floor: big cream and mint slabs, a green border with a brass line
-    a = terrazzo('floorA', '#e9ebe8', (('#d3d8d6', 10, .16), ('#f8f9f7', 9, .15)), .10)
-    b = terrazzo('floorB', '#dfe3e1', (('#cad1cf', 10, .16), ('#f1f3f1', 9, .15)), .10)
-    e = terrazzo('floorE', '#c9d0cf', (('#b7c0bf', 10, .16), ('#dce1e0', 8, .12)), .12)
+    a = terrazzo('floorA', '#dcdfdb', (('#d3d8d6', 10, .16), ('#f8f9f7', 9, .15)), .10)
+    b = terrazzo('floorB', '#cbd2cf', (('#cad1cf', 10, .16), ('#f1f3f1', 9, .15)), .10)
+    e = terrazzo('floorE', '#aab4b3', (('#b7c0bf', 10, .16), ('#dce1e0', 8, .12)), .12)
     fresh_ = terrazzo('fresh', '#a9d3a5', (('#97c594', 10, .15), ('#c3e3bd', 9, .14)), .12)
+    oak = mat('oak', '#c08a55', .3, kind='wood', coat=.4); oak2 = mat('oak2', '#ae7843', .3, kind='wood', coat=.4)
     for x, y, z in floors():
         bx(x - .5, x + .5, y - .5, y + .5, z - .42, z - .02, dark, 0)
         edge = x in (0, W - 1) or y in (0, D - 1)
+        if 13 <= x <= 16 and 9 <= y <= 13:  # planks under the cafe
+            for i in range(3): bx(x - .5, x + .498, y - .497 + i / 3, y - .503 + (i + 1) / 3, z - .05, z, (oak, oak2)[(i + x * 2 + y) % 2], .004, seg=1)
+            continue
         bx(x - .496, x + .496, y - .496, y + .496, z - .05, z, fresh_ if x <= 3 and 1 <= y <= 4 else e if edge else (a, b)[(x + y) % 2], .005, seg=1)
     # a green guide line from the door, and waiting lines at the checkouts
     line = mat('line', '#16894a', .3, coat=.4); red = mat('redline', '#e23b35', .3, coat=.4)
-    bx(.5, W - 1.5, 10.02, 10.10, 0, .004, line, 0)
+    bx(.5, 12.4, 10.02, 10.10, 0, .004, line, 0)
     for x in (5, 8, 11): bx(x - .40, x + .40, 10.36, 10.44, 0, .004, red, 0)
     # a coir mat at the door
     slab(1.5, 2.5, .03, .08, .42, -13, .0, mat('mat', '#3b4148', .95, bump=1, scale=90), .01); ringline(outline(1.3, 2.3, .05)[::4], .012, mat('matline', '#8a949b', .8), .42, -13, .031)
@@ -124,7 +128,7 @@ def make():
     fas = mat('fascia', '#16894a', .35, coat=.4); lit = mat('letters', '#ffffff', emit=1.0)
     for a_, b_, m_ in ((f0 - .1, f1 + .1, fas), (o0 - .1, o1 + .1, mat('fascia2', '#d8332f', .35, coat=.4))): bx(a_, b_, -.52, -.38, 2.86, 3.96, m_, .03); bx(a_, b_, -.385, -.365, 2.86, 2.91, white, .004)
     text('SUPERMARKET', 1.02, .02, lit, BACK((f0 + f1) / 2, 3.44, -.365)); text('BAKERY', .74, .02, lit, BACK((o0 + o1) / 2, 3.44, -.365))
-    for x_, t_ in ((2.0, 'MILK'), (4.65, 'CHEESE'), (7.3, 'JUICE'), (9.95, 'READY MEALS')): text(t_, .17, .01, fas, BACK(x_, zt + .10, -.20))
+    for x_, t_ in ((2.0, 'MILK'), (4.65, 'CHEESE'), (7.3, 'JUICE'), (9.95, 'READY MEALS')): text(t_, .2, .01, fas, BACK(x_, zt + .10, -.20))
 
     # bakery: steel ovens with lit windows between two racks of bread
     bx(o0, o1, -1.05, -1.02, .05, 2.55, white, 0); mid = (o0 + o1) / 2; steel2 = mat('steel2', '#9aa5ac', .3, metal=.8)
@@ -222,8 +226,8 @@ def make():
     bx(-1.05, -.5, y1 - .001, y1 + .03, -.42, top, cap, .01); bx(x1 - .001, x1 + .03, -1.25, -.5, -.42, top, cap, .01)
 
     # ---- light: white and even; long strips that shine in the polished floor
-    studio(warm='#fff8ee', cool='#eaf2ff', strength=.80)
-    for k in range(4): area((3.2 + k * 4, 7.5, 6), (3.2 + k * 4, 7.5, 0), .22, 12, 170, '#ffffff', mirrored=True)
+    studio(warm='#fff8ee', cool='#eaf2ff', strength=.56)
+    for k in range(4): area((3.2 + k * 4, 7.5, 6), (3.2 + k * 4, 7.5, 0), .22, 12, 70, '#ffffff', mirrored=True)
     for k in range(3): area((f0 + (k + .5) * (f1 - f0) / 3, -.42, 1.7), (f0 + (k + .5) * (f1 - f0) / 3, 2.2, 0), 3.2, 1.6, 45, '#dff4ff')
     area((mid, 0, 2.5), (mid, 1.8, 0), 3.6, .6, 45, '#fff0d8')
-    area((-.4, 6, 2.6), (4, 6.5, 0), 10, 1.6, 170, '#fff6e2')
+    area((-.4, 6, 2.6), (4, 6.5, 0), 10, 1.6, 110, '#fff0d6')
