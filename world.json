@@ -8,7 +8,8 @@
   "points": 25,
   "palette": "honey",
   "surface": "checker",
-  "skyline": true,
+  "skyline": false,
+  "shell": "room",
   "rows": [
     "0000000000000000",
     "0000000000000000",
@@ -25,6 +26,10 @@
     "0000000000000000",
     "0000000000000000"
   ],
+  "people": [
+    "lioness",
+    "rook"
+  ],
   "objects": [
     {
       "id": "start",
@@ -32,167 +37,366 @@
       "x": 0,
       "y": 10,
       "rot": 2,
-      "name": "Spawn"
-    },
-    {
-      "id": "shelf-0-0",
-      "kind": "shelves",
-      "x": 2,
-      "y": 3,
-      "rot": 4,
-      "name": "Shelf 0 0"
-    },
-    {
-      "id": "shelf-0-1",
-      "kind": "shelves",
-      "x": 3,
-      "y": 3,
-      "rot": 4,
-      "name": "Shelf 0 1"
-    },
-    {
-      "id": "shelf-0-2",
-      "kind": "shelves",
-      "x": 4,
-      "y": 3,
-      "rot": 4,
-      "name": "Shelf 0 2"
-    },
-    {
-      "id": "shelf-0-3",
-      "kind": "shelves",
-      "x": 5,
-      "y": 3,
-      "rot": 4,
-      "name": "Shelf 0 3"
-    },
-    {
-      "id": "shelf-1-0",
-      "kind": "shelves",
-      "x": 2,
-      "y": 6,
-      "rot": 4,
-      "name": "Shelf 1 0"
-    },
-    {
-      "id": "shelf-1-1",
-      "kind": "shelves",
-      "x": 3,
-      "y": 6,
-      "rot": 4,
-      "name": "Shelf 1 1"
-    },
-    {
-      "id": "shelf-1-2",
-      "kind": "shelves",
-      "x": 4,
-      "y": 6,
-      "rot": 4,
-      "name": "Shelf 1 2"
-    },
-    {
-      "id": "shelf-1-3",
-      "kind": "shelves",
-      "x": 5,
-      "y": 6,
-      "rot": 4,
-      "name": "Shelf 1 3"
+      "name": "Entrance"
     },
     {
       "id": "fruit",
-      "kind": "table",
+      "kind": "model",
+      "model": "fruit",
       "x": 8,
+      "y": 4,
+      "rot": 4,
+      "name": "Fruit mountain",
+      "width": 3,
+      "depth": 3,
+      "height": 2.54,
+      "solid": true,
+      "trigger": {
+        "when": "interact",
+        "say": "Ripe tonight: oranges, apples, plums and moonmelons."
+      }
+    },
+    {
+      "id": "gondola-a",
+      "kind": "model",
+      "model": "gondola-a",
+      "x": 2,
+      "y": 2,
+      "rot": 4,
+      "name": "Aisle A",
+      "width": 4,
+      "depth": 1,
+      "height": 2.048,
+      "solid": true,
+      "trigger": {
+        "when": "interact",
+        "say": "Aisle A: cereal, soup and jam."
+      }
+    },
+    {
+      "id": "gondola-b",
+      "kind": "model",
+      "model": "gondola-b",
+      "x": 2,
       "y": 5,
       "rot": 4,
-      "name": "Fruit"
+      "name": "Aisle B",
+      "width": 4,
+      "depth": 1,
+      "height": 2.048,
+      "solid": true,
+      "trigger": {
+        "when": "interact",
+        "say": "Aisle B: lemonade, honey and pickles."
+      }
+    },
+    {
+      "id": "greens",
+      "kind": "model",
+      "model": "greens",
+      "x": 0,
+      "y": 1,
+      "rot": 2,
+      "name": "Vegetable stand",
+      "width": 4,
+      "depth": 1,
+      "height": 1.396,
+      "solid": true,
+      "trigger": {
+        "when": "interact",
+        "say": "Pulled from the ground this morning."
+      }
+    },
+    {
+      "id": "trolleys",
+      "kind": "model",
+      "model": "trolleys",
+      "x": 0,
+      "y": 6,
+      "rot": 4,
+      "name": "Row of trolleys",
+      "width": 1,
+      "depth": 3,
+      "height": 1.242,
+      "solid": true
     },
     {
       "id": "bakery",
-      "kind": "bar",
+      "kind": "model",
+      "model": "bakery",
       "x": 11,
       "y": 2,
       "rot": 4,
-      "name": "Bakery"
+      "name": "Bakery counter",
+      "width": 4,
+      "depth": 1,
+      "height": 1.701,
+      "solid": true,
+      "trigger": {
+        "when": "interact",
+        "say": "Still warm! One melon bun, coming up."
+      }
     },
     {
       "id": "till-1",
-      "kind": "bar",
+      "kind": "model",
+      "model": "till-1",
       "x": 3,
       "y": 9,
       "rot": 4,
-      "name": "Till 1"
+      "name": "Checkout 1",
+      "width": 3,
+      "depth": 1,
+      "height": 2.336,
+      "solid": true,
+      "trigger": {
+        "when": "interact",
+        "say": "Beep! Beep! Thank you, come again."
+      }
     },
     {
       "id": "till-2",
-      "kind": "bar",
+      "kind": "model",
+      "model": "till-2",
       "x": 3,
       "y": 12,
       "rot": 4,
-      "name": "Till 2"
+      "name": "Checkout 2",
+      "width": 3,
+      "depth": 1,
+      "height": 2.336,
+      "solid": true,
+      "trigger": {
+        "when": "interact",
+        "say": "Beep! This one is on the house."
+      }
+    },
+    {
+      "id": "freezer",
+      "kind": "model",
+      "model": "freezer",
+      "x": 8,
+      "y": 9,
+      "rot": 4,
+      "name": "Ice cream freezer",
+      "width": 3,
+      "depth": 1,
+      "height": 1.155,
+      "solid": true,
+      "trigger": {
+        "when": "interact",
+        "say": "Brrr. Melon, lemon or blackberry?"
+      }
+    },
+    {
+      "id": "flowers",
+      "kind": "model",
+      "model": "flowers",
+      "x": 12,
+      "y": 11,
+      "rot": 4,
+      "name": "Flower stand",
+      "width": 2,
+      "depth": 1,
+      "height": 1.343,
+      "solid": true,
+      "trigger": {
+        "when": "interact",
+        "say": "A bunch of peonies for somebody nice."
+      }
     },
     {
       "id": "bench",
-      "kind": "booth",
-      "x": 12,
+      "kind": "model",
+      "model": "bench",
+      "x": 13,
       "y": 5,
       "rot": 4,
-      "name": "Bench"
+      "name": "Café bench",
+      "width": 3,
+      "depth": 1,
+      "height": 1.344,
+      "solid": true,
+      "seatHeight": 0.62
     },
     {
-      "id": "stool-1",
-      "kind": "stool",
-      "x": 11,
-      "y": 7,
-      "rot": 4,
-      "name": "Stool 1"
-    },
-    {
-      "id": "stool-2",
-      "kind": "stool",
+      "id": "table-1",
+      "kind": "model",
+      "model": "table",
       "x": 13,
       "y": 7,
       "rot": 4,
-      "name": "Stool 2"
+      "name": "Café table",
+      "width": 1,
+      "depth": 1,
+      "height": 1.104,
+      "solid": true
     },
     {
-      "id": "stool-3",
-      "kind": "stool",
+      "id": "table-2",
+      "kind": "model",
+      "model": "table",
       "x": 15,
       "y": 7,
       "rot": 4,
-      "name": "Stool 3"
+      "name": "Café table",
+      "width": 1,
+      "depth": 1,
+      "height": 1.104,
+      "solid": true
     },
     {
-      "id": "palm-0",
-      "kind": "palm",
+      "id": "stool-1",
+      "kind": "model",
+      "model": "stool",
+      "x": 12,
+      "y": 7,
+      "rot": 4,
+      "name": "Melon stool",
+      "width": 1,
+      "depth": 1,
+      "height": 0.744,
+      "solid": true,
+      "seatHeight": 0.72
+    },
+    {
+      "id": "stool-2",
+      "kind": "model",
+      "model": "stool",
+      "x": 14,
+      "y": 7,
+      "rot": 4,
+      "name": "Melon stool",
+      "width": 1,
+      "depth": 1,
+      "height": 0.744,
+      "solid": true,
+      "seatHeight": 0.72
+    },
+    {
+      "id": "stool-3",
+      "kind": "model",
+      "model": "stool",
+      "x": 13,
+      "y": 8,
+      "rot": 4,
+      "name": "Melon stool",
+      "width": 1,
+      "depth": 1,
+      "height": 0.744,
+      "solid": true,
+      "seatHeight": 0.72
+    },
+    {
+      "id": "stool-4",
+      "kind": "model",
+      "model": "stool",
+      "x": 15,
+      "y": 8,
+      "rot": 4,
+      "name": "Melon stool",
+      "width": 1,
+      "depth": 1,
+      "height": 0.744,
+      "solid": true,
+      "seatHeight": 0.72
+    },
+    {
+      "id": "gumball",
+      "kind": "model",
+      "model": "gumball",
+      "x": 15,
+      "y": 11,
+      "rot": 4,
+      "name": "Gumball machine",
+      "width": 1,
+      "depth": 1,
+      "height": 1.886,
+      "solid": true,
+      "trigger": {
+        "when": "interact",
+        "say": "Clunk... a green one!"
+      }
+    },
+    {
+      "id": "cart-1",
+      "kind": "model",
+      "model": "cart",
+      "x": 7,
+      "y": 12,
+      "rot": 4,
+      "name": "Trolley to sit in",
+      "width": 1,
+      "depth": 1,
+      "height": 1.242,
+      "solid": true,
+      "seatHeight": 0.62
+    },
+    {
+      "id": "cart-2",
+      "kind": "model",
+      "model": "cart",
+      "x": 10,
+      "y": 12,
+      "rot": 2,
+      "name": "Trolley to sit in",
+      "width": 1,
+      "depth": 1,
+      "height": 1.242,
+      "solid": true,
+      "seatHeight": 0.62
+    },
+    {
+      "id": "tree-1",
+      "kind": "model",
+      "model": "tree",
       "x": 0,
       "y": 0,
       "rot": 4,
-      "name": "Palm 0"
+      "name": "Lemon tree",
+      "width": 1,
+      "depth": 1,
+      "height": 2.208,
+      "solid": true
     },
     {
-      "id": "palm-1",
-      "kind": "palm",
-      "x": 15,
+      "id": "tree-2",
+      "kind": "model",
+      "model": "tree",
+      "x": 10,
       "y": 0,
       "rot": 4,
-      "name": "Palm 1"
+      "name": "Lemon tree",
+      "width": 1,
+      "depth": 1,
+      "height": 2.208,
+      "solid": true
     },
     {
-      "id": "palm-2",
-      "kind": "palm",
+      "id": "tree-3",
+      "kind": "model",
+      "model": "tree",
       "x": 0,
       "y": 13,
       "rot": 4,
-      "name": "Palm 2"
+      "name": "Lemon tree",
+      "width": 1,
+      "depth": 1,
+      "height": 2.208,
+      "solid": true
     },
     {
-      "id": "palm-3",
-      "kind": "palm",
+      "id": "tree-4",
+      "kind": "model",
+      "model": "tree",
       "x": 15,
       "y": 13,
       "rot": 4,
-      "name": "Palm 3"
+      "name": "Lemon tree",
+      "width": 1,
+      "depth": 1,
+      "height": 2.208,
+      "solid": true
     }
   ],
   "category": "room"
